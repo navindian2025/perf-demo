@@ -1,0 +1,31 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+  tomcat:
+    # Embedded Tomcat connector thread settings
+    max-threads: 50       # it will impact result
+    min-spare-threads: 10
+
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/perfdb
+    username: demo
+    password: demo
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5  # it will impact result
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

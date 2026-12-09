@@ -13,6 +13,19 @@ Demo to show Tomcat thread pool vs Hikari (DB) connection pool behavior.
    - App proxied via Nginx: http://localhost/pay?id=1
    - App direct (if needed): http://localhost:8080/pay?id=1
    - Health (via Nginx): http://localhost/health
+   - Grafana dashboard: http://localhost:3000 (first login: `admin` / `admin`)
+   - Prometheus: http://localhost:9090
+
+Grafana is provisioned with a Prometheus data source and a performance dashboard.
+The dashboard charts request rate, 95th-percentile latency, Hikari connection
+pool usage, busy Tomcat threads, and JVM heap usage. Prometheus scrapes the app's
+`/actuator/prometheus` endpoint every 5 seconds. The Grafana and Prometheus ports
+are bound to localhost; keep the demo stack local.
+
+To confirm metrics are available, visit http://localhost:8080/actuator/prometheus.
+Generate requests with `http://localhost/pay?id=1` or run the JMeter test below
+to populate the charts. Allow at least a minute for the latency histogram to
+produce a stable percentile.
 
 ## JMeter performance test
 
@@ -81,6 +94,6 @@ docker compose up --build --scale app=3
 
 ## Tips
 - Change `Thread.sleep(150)` in `PaymentController` to simulate longer DB/processing wait.
-- Add Spring Actuator & Micrometer (already included) to instrument Hikari and JVM metrics for a Grafana demo in future.
+- Use the Grafana dashboard to observe how changing the Tomcat and Hikari pool sizes affects throughput, latency, and queued requests.
 - Monitor DB connections: `SELECT count(*) FROM pg_stat_activity;` inside DB to show active connections.
 
